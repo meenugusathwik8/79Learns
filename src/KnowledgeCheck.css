@@ -1,0 +1,105 @@
+.knowledge-check {
+  margin-top: 22px;
+  padding: 16px;
+  background: #fbfaff;
+  border: 1px solid #ece9fb;
+  border-radius: 11px;
+}
+
+.knowledge-check-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.knowledge-check-heading > span {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  color: #806fe0;
+  background: #eeeaff;
+  border-radius: 8px;
+}
+
+.knowledge-check-heading p {
+  margin: 0 0 3px;
+  color: #9289d2;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.knowledge-check-heading h2 {
+  margin: 0;
+  color: #34384f;
+  font: 700 13px Manrope, sans-serif;
+}
+
+.knowledge-question {
+  margin: 15px 0 10px;
+  color: #51576d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.knowledge-choices { display: grid; gap: 7px; }
+
+.knowledge-choice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px;
+  color: #70768a;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #e9eaf1;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.knowledge-choice:hover:not(:disabled) { border-color: #bdb5f2; }
+.knowledge-choice.selected { color: #6757d0; background: #f5f3ff; border-color: #b8aff0; }
+.knowledge-choice.correct { color: #368b75; background: #f1faf6; border-color: #bde4d4; }
+.knowledge-choice.incorrect { color: #b45858; background: #fff7f6; border-color: #f0c6c1; }
+.knowledge-choice:disabled { cursor: default; }
+
+.choice-letter {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  place-items: center;
+  color: #858a9b;
+  background: #f3f3f8;
+  border-radius: 6px;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.knowledge-feedback {
+  margin: 10px 0 0;
+  color: #a55d5d;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.knowledge-feedback.correct-text { color: #388f79; }
+
+.knowledge-submit {
+  margin-top: 12px;
+  padding: 8px 11px;
+  color: #fff;
+  background: #7162dc;
+  border: 0;
+  border-radius: 7px;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.knowledge-submit:hover:not(:disabled) { background: #5e50c4; }
+.knowledge-submit:disabled { cursor: not-allowed; opacity: .45; }
+.knowledge-submit.secondary { display: inline-flex; align-items: center; gap: 6px; color: #6c5ed0; background: #f1efff; }
