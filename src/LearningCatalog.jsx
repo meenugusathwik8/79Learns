@@ -16,7 +16,7 @@ function LearningCatalog({ onGeneratePath }) {
     setErrorMessage("");
 
     try {
-      const result = await fetch("/api/generate-learning-path", {
+      const result = await fetch(`${import.meta.env.VITE_API_URL || ""}/api/generate-learning-path`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ topic, goal, level, approach }),

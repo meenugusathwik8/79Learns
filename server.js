@@ -1,11 +1,20 @@
 import "dotenv/config";
 import express from "express";
 import OpenAI from "openai";
+import cors from "cors";
 import { randomUUID } from "node:crypto";
 
 const app = express();
 const port = process.env.PORT || 3001;
-
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:5174",
+      process.env.FRONTEND_URL,
+    ].filter(Boolean),
+  })
+);
 if (!process.env.GROQ_API_KEY) {
   console.error("Missing GROQ_API_KEY. Add it to your local .env file.");
   process.exit(1);
@@ -58,7 +67,7 @@ function isValidLearningPath(path) {
   });
 }
 
-app.post("/api/generate-learning-path", async (request, response) => {
+app.post("/api/", async (request, response) => {
   const { topic, goal, level, approach } = request.body ?? {};
 
   const validLevels = ["Beginner", "Intermediate", "Advanced"];
