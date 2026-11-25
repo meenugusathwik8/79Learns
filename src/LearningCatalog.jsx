@@ -16,11 +16,19 @@ function LearningCatalog({ onGeneratePath }) {
     setErrorMessage("");
 
     try {
-      const result = await fetch(`${import.meta.env.VITE_API_URL || ""}/api/generate-learning-path`, {
+      const apiBaseUrl = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+      const result = await fetch(`${apiBaseUrl}/api/generate-learning-path`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ topic, goal, level, approach }),
       });
+
+      const contentType = result.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error(
+          `The server returned a web page instead of JSON (HTTP ${result.status}). Check the backend URL and API route.`
+        );
+      }
 
       const data = await result.json();
 

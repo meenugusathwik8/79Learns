@@ -67,7 +67,7 @@ function isValidLearningPath(path) {
   });
 }
 
-app.post("/api/", async (request, response) => {
+app.post("/api/generate-learning-path", async (request, response) => {
   const { topic, goal, level, approach } = request.body ?? {};
 
   const validLevels = ["Beginner", "Intermediate", "Advanced"];
