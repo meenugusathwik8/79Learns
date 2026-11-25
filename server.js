@@ -25,6 +25,47 @@ const groq = new OpenAI({
   baseURL: "https://api.groq.com/openai/v1",
 });
 
+const learningPathSchema = {
+  type: "object",
+  properties: {
+    title: { type: "string" },
+    summary: { type: "string" },
+    lessons: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          title: { type: "string" },
+          duration: { type: "string" },
+          paragraphs: {
+            type: "array",
+            items: { type: "string" },
+          },
+          takeaway: { type: "string" },
+          quiz: {
+            type: "object",
+            properties: {
+              prompt: { type: "string" },
+              choices: {
+                type: "array",
+                items: { type: "string" },
+              },
+              correctIndex: { type: "integer" },
+              explanation: { type: "string" },
+            },
+            required: ["prompt", "choices", "correctIndex", "explanation"],
+            additionalProperties: false,
+          },
+        },
+        required: ["title", "duration", "paragraphs", "takeaway", "quiz"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["title", "summary", "lessons"],
+  additionalProperties: false,
+};
+
 app.use(express.json({ limit: "20kb" }));
 
 function isValidLearningPath(path) {
@@ -135,7 +176,12 @@ Aim for three lessons. Each lesson should include at least one short paragraph a
         },
       ],
       response_format: {
-        type: "json_object",
+        type: "json_schema",
+        json_schema: {
+          name: "learning_path",
+          strict: true,
+          schema: learningPathSchema,
+        },
       },
     });
 
