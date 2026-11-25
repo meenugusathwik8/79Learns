@@ -28,6 +28,12 @@ function LessonRoom({ path, onBack }) {
 
   const lessons = path.lessons ?? [];
   const activeLesson = lessons[activeIndex];
+  const lessonQuestions = Array.isArray(activeLesson?.quiz)
+    ? activeLesson.quiz
+    : activeLesson?.quiz
+      ? [activeLesson.quiz]
+      : [];
+  const isLastLesson = activeIndex === lessons.length - 1;
 
   if (!activeLesson) return null;
 
@@ -116,7 +122,14 @@ function LessonRoom({ path, onBack }) {
             <div><strong>Key takeaway</strong><p>{activeLesson.takeaway}</p></div>
           </aside>
 
-          {activeLesson.quiz && <KnowledgeCheck question={activeLesson.quiz} />}
+          {lessonQuestions.map((question, index) => (
+            <KnowledgeCheck
+              key={`${activeIndex}-${index}`}
+              question={question}
+              questionNumber={index + 1}
+              totalQuestions={lessonQuestions.length}
+            />
+          ))}
 
           <div className="lesson-actions">
             <button
@@ -129,10 +142,9 @@ function LessonRoom({ path, onBack }) {
 
             <button
               className="next-lesson-button"
-              onClick={goToNextLesson}
-              disabled={activeIndex === lessons.length - 1}
+              onClick={isLastLesson ? onBack : goToNextLesson}
             >
-              Next lesson <ArrowRight size={15} />
+              {isLastLesson ? "Create another path" : "Next lesson"} <ArrowRight size={15} />
             </button>
           </div>
         </article>

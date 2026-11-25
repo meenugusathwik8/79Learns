@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Check, RotateCcw, Sparkles, X } from "lucide-react";
 import "./KnowledgeCheck.css";
 
-function KnowledgeCheck({ question }) {
+function KnowledgeCheck({ question, questionNumber, totalQuestions }) {
   const [selectedChoice, setSelectedChoice] = useState(null);
   const [hasChecked, setHasChecked] = useState(false);
 
@@ -33,12 +33,15 @@ function KnowledgeCheck({ question }) {
   }
 
   return (
-    <section className="knowledge-check" aria-labelledby="knowledge-check-title">
+    <section
+      className="knowledge-check"
+      aria-labelledby={`knowledge-check-title-${questionNumber}`}
+    >
       <div className="knowledge-check-heading">
         <span><Sparkles size={15} /></span>
         <div>
-          <p>QUICK KNOWLEDGE CHECK</p>
-          <h2 id="knowledge-check-title">What did you learn?</h2>
+          <p>QUESTION {questionNumber} OF {totalQuestions}</p>
+          <h2 id={`knowledge-check-title-${questionNumber}`}>What did you learn?</h2>
         </div>
       </div>
 
